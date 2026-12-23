@@ -1,11 +1,22 @@
 import { useCallback, useEffect, useState } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
+import StatsStrip from './components/StatsStrip';
 import FilterBar from './components/FilterBar';
 import PostCard from './components/PostCard';
 import ComposerModal from './components/ComposerModal';
+import PostReaderModal from './components/PostReaderModal';
+import Footer from './components/Footer';
 import Toast from './components/Toast';
-import { createPost, fetchHealth, fetchPosts, fetchStats, likePost } from './api';
+import {
+  createPost,
+  deletePost,
+  fetchHealth,
+  fetchPosts,
+  fetchStats,
+  likePost,
+  updatePost,
+} from './api';
 
 export default function App() {
   const [health, setHealth] = useState(null);
@@ -16,6 +27,8 @@ export default function App() {
   const [search, setSearch] = useState('');
   const [sort, setSort] = useState('latest');
   const [composerOpen, setComposerOpen] = useState(false);
+  const [editingPost, setEditingPost] = useState(null);
+  const [selectedPost, setSelectedPost] = useState(null);
   const [toast, setToast] = useState(null);
 
   const showToast = useCallback((message, type = 'success') => {
@@ -28,7 +41,7 @@ export default function App() {
       const data = await fetchStats();
       setStats(data);
     } catch {
-      // ignore stats errors so feed stays responsive
+      // keep feed usable if stats call fails
     }
   }, []);
 
@@ -59,7 +72,22 @@ export default function App() {
     };
   }, [category, search, sort, showToast]);
 
-  const handleCreatePost = async (payload) => {
+  const handleOpenNew = () => {
+    setEditingPost(null);
+    setComposerOpen(true);
+  };
+
+  const handleSavePost = async (payload) => {
+    if (editingPost) {
+      const updated = await updatePost(editingPost.id, payload);
+      setPosts((prev) => prev.map((p) => (p.id === updated.id ? updated : p)));
+      setSelectedPost((prev) => (prev?.id === updated.id ? updated : prev));
+      setEditingPost(null);
+      refreshStats();
+      showToast('Tech update saved!');
+      return;
+    }
+
     const created = await createPost(payload);
     setPosts((prev) => [created, ...prev]);
     refreshStats();
@@ -70,18 +98,38 @@ export default function App() {
     try {
       const updated = await likePost(id);
       setPosts((prev) => prev.map((post) => (post.id === id ? updated : post)));
+      setSelectedPost((prev) => (prev?.id === id ? updated : prev));
       refreshStats();
     } catch (err) {
       showToast(err.message || 'Could not like update', 'error');
     }
   };
 
+  const handleEditFromReader = (post) => {
+    setSelectedPost(null);
+    setEditingPost(post);
+    setComposerOpen(true);
+  };
+
+  const handleDeletePost = async (id) => {
+    try {
+      await deletePost(id);
+      setPosts((prev) => prev.filter((post) => post.id !== id));
+      refreshStats();
+      showToast('Update deleted.');
+    } catch (err) {
+      showToast(err.message || 'Could not delete update', 'error');
+      throw err;
+    }
+  };
+
   return (
     <>
-      <Navbar health={health} onOpenComposer={() => setComposerOpen(true)} />
+      <Navbar health={health} onOpenComposer={handleOpenNew} />
 
       <main>
-        <Hero onOpenComposer={() => setComposerOpen(true)} />
+        <Hero onOpenComposer={handleOpenNew} />
+        <StatsStrip stats={stats} loading={loading} />
 
         <section id="feed" className="container">
           <FilterBar
@@ -101,11 +149,7 @@ export default function App() {
             <div className="empty-state">
               <h3>No matching updates yet</h3>
               <p>Try clearing your filter or publish the first update in this category.</p>
-              <button
-                type="button"
-                className="btn btn-primary"
-                onClick={() => setComposerOpen(true)}
-              >
+              <button type="button" className="btn btn-primary" onClick={handleOpenNew}>
                 + Post Update
               </button>
             </div>
@@ -115,7 +159,7 @@ export default function App() {
                 <PostCard
                   key={post.id}
                   post={post}
-                  onSelect={() => {}}
+                  onSelect={setSelectedPost}
                   onLike={handleLikePost}
                 />
               ))}
@@ -124,15 +168,30 @@ export default function App() {
         </section>
       </main>
 
+      <Footer />
+
       {composerOpen && (
         <ComposerModal
-          onClose={() => setComposerOpen(false)}
-          onSubmit={handleCreatePost}
+          initialPost={editingPost}
+          onClose={() => {
+            setComposerOpen(false);
+            setEditingPost(null);
+          }}
+          onSubmit={handleSavePost}
+        />
+      )}
+
+      {selectedPost && (
+        <PostReaderModal
+          post={selectedPost}
+          onClose={() => setSelectedPost(null)}
+          onLike={handleLikePost}
+          onEdit={handleEditFromReader}
+          onDelete={handleDeletePost}
         />
       )}
 
       <Toast toast={toast} />
-      {stats && <span hidden>{stats.totalPosts}</span>}
     </>
   );
 }
