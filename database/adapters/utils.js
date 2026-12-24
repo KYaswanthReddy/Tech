@@ -24,15 +24,20 @@ export function parseCompensationValue(label = '', explicitValue) {
   if (numbers.length === 0) return 0;
 
   const base = numbers.length >= 2 ? (numbers[0] + numbers[1]) / 2 : numbers[0];
+  const hasK = /\d\s*k\b/.test(normalized);
+  const isMonthly = /\/\s*mo(nth)?\b|\bper\s+month\b/.test(normalized);
+  const isHourly = /\/\s*h(r|our)\b|\bper\s+hour\b/.test(normalized);
+  const isUsd = normalized.includes('$') || /\busd\b/.test(normalized);
+  const fx = isUsd ? 83 : 1;
 
   if (normalized.includes('lpa')) return Math.round(base * 100000);
-  if (normalized.includes('k/mo') || normalized.includes('/mo')) {
-    const monthly = normalized.includes('k') ? base * 1000 : base;
-    return Math.round(monthly * 12);
+  if (isMonthly) {
+    const monthly = hasK ? base * 1000 : base;
+    return Math.round(monthly * 12 * fx);
   }
-  if (normalized.includes('/hr')) return Math.round(base * 2080 * 83);
-  if (normalized.includes('k')) return Math.round(base * 1000);
-  return Math.round(base);
+  if (isHourly) return Math.round(base * 2080 * fx);
+  if (hasK) return Math.round(base * 1000 * fx);
+  return Math.round(base * fx);
 }
 
 export function isExpired(deadline) {
