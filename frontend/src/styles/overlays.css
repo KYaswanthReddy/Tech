@@ -1,0 +1,331 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  background: rgba(15, 23, 42, 0.5);
+  backdrop-filter: blur(4px);
+}
+
+/* Slide-over Detail Drawer */
+.drawer {
+  position: fixed;
+  inset: 0 0 0 auto;
+  z-index: 65;
+  width: min(620px, 100vw);
+  background: var(--surface);
+  border-left: 1px solid var(--border);
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+}
+
+.drawer-header {
+  padding: 1.25rem 1.4rem;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.drawer-body {
+  padding: 1.35rem 1.4rem;
+  overflow-y: auto;
+  flex: 1;
+  display: grid;
+  gap: 1.25rem;
+}
+
+.drawer-section h4 {
+  margin: 0 0 0.5rem;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.drawer-section p {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+  line-height: 1.65;
+}
+
+.bullet-list {
+  margin: 0;
+  padding-left: 1.15rem;
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.detail-box {
+  padding: 0.72rem 0.85rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+}
+
+.detail-box span {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+
+.detail-box strong {
+  display: block;
+  margin-top: 0.16rem;
+  font-size: 0.88rem;
+}
+
+.note-callout {
+  padding: 0.78rem 0.95rem;
+  border-radius: var(--radius-sm);
+  background: var(--primary-soft);
+  border: 1px solid var(--primary-border);
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+}
+
+.tracker-panel {
+  padding: 0.95rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+  display: grid;
+  gap: 0.65rem;
+}
+
+.drawer-footer {
+  padding: 1rem 1.4rem;
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+}
+
+/* Modal Composer */
+.modal-wrap {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgba(15, 23, 42, 0.56);
+  backdrop-filter: blur(5px);
+}
+
+.modal {
+  width: min(720px, 100%);
+  max-height: 92vh;
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+}
+
+.modal-header {
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.modal-header h2 {
+  margin: 0;
+  font-size: 1.22rem;
+  letter-spacing: -0.02em;
+}
+
+.modal-form {
+  padding: 1.35rem 1.5rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.form-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.form-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.field label {
+  display: block;
+  font-size: 0.77rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  margin-bottom: 0.32rem;
+}
+
+.textarea {
+  min-height: 88px;
+  resize: vertical;
+}
+
+.form-error {
+  padding: 0.68rem 0.88rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(190, 18, 60, 0.3);
+  background: var(--rose-soft);
+  color: var(--rose);
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.checkbox-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.15rem;
+}
+
+.checkbox-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.modal-footer {
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.6rem;
+}
+
+/* Tracker Board */
+.tracker-board-wrap {
+  padding: 1.6rem 0 3.25rem;
+}
+
+.tracker-columns {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(220px, 1fr));
+  gap: 0.9rem;
+  overflow-x: auto;
+  padding-bottom: 0.5rem;
+}
+
+.tracker-col {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 0.85rem;
+  min-height: 300px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.tracker-col-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.tracker-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 0.82rem;
+  box-shadow: var(--shadow-xs);
+  display: grid;
+  gap: 0.5rem;
+}
+
+.tracker-item-title {
+  font-size: 0.87rem;
+  font-weight: 700;
+  line-height: 1.28;
+  cursor: pointer;
+}
+
+.tracker-item-title:hover {
+  color: var(--primary);
+}
+
+.tracker-item-meta {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.tracker-item-note {
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+  background: var(--bg-subtle);
+  padding: 0.35rem 0.5rem;
+  border-radius: 6px;
+}
+
+/* Toasts */
+.toast-stack {
+  position: fixed;
+  right: 1.2rem;
+  bottom: 1.2rem;
+  z-index: 80;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.toast {
+  padding: 0.72rem 1rem;
+  border-radius: var(--radius-sm);
+  background: var(--text);
+  color: var(--text-inverse);
+  font-size: 0.84rem;
+  font-weight: 600;
+  box-shadow: var(--shadow-md);
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.toast.success {
+  border-left: 4px solid #10b981;
+}
+
+.toast.error {
+  border-left: 4px solid #f43f5e;
+}
+
+.toast.info {
+  border-left: 4px solid #3b82f6;
+}
+
+@media (max-width: 720px) {
+  .form-grid-2,
+  .form-grid-3,
+  .detail-grid {
+    grid-template-columns: 1fr;
+  }
+}
