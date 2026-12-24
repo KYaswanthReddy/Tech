@@ -1,6 +1,6 @@
 import { getCompanyAvatar } from '../utils/avatar';
 import { typeBadgeClass } from '../utils/constants';
-import { formatDeadlineMeta } from '../utils/formatters';
+import { formatDeadlineMeta, safeExternalUrl } from '../utils/formatters';
 
 export default function SpotlightCard({ opportunity, savedStage, onSelect, onToggleSave }) {
   if (!opportunity) return null;
@@ -52,9 +52,9 @@ export default function SpotlightCard({ opportunity, savedStage, onSelect, onTog
         </button>
         <a
           className="btn btn-primary btn-sm"
-          href={opportunity.applyUrl}
+          href={safeExternalUrl(opportunity.applyUrl)}
           target="_blank"
-          rel="noreferrer"
+          rel="noopener noreferrer"
         >
           Apply ↗
         </a>

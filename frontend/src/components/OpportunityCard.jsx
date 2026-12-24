@@ -1,6 +1,6 @@
 import { getCompanyAvatar } from '../utils/avatar';
 import { typeBadgeClass } from '../utils/constants';
-import { formatDeadlineMeta, formatRelativeDate } from '../utils/formatters';
+import { formatDeadlineMeta, formatRelativeDate, safeExternalUrl } from '../utils/formatters';
 
 export default function OpportunityCard({
   opportunity,
@@ -98,9 +98,9 @@ export default function OpportunityCard({
 
         <a
           className="btn btn-primary btn-sm"
-          href={opportunity.applyUrl}
+          href={safeExternalUrl(opportunity.applyUrl)}
           target="_blank"
-          rel="noreferrer"
+          rel="noopener noreferrer"
         >
           Apply ↗
         </a>

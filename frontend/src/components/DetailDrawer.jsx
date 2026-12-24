@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { getCompanyAvatar } from '../utils/avatar';
 import { TRACKER_STAGES, typeBadgeClass } from '../utils/constants';
-import { formatDeadlineMeta, formatRelativeDate } from '../utils/formatters';
+import { formatDeadlineMeta, formatRelativeDate, safeExternalUrl } from '../utils/formatters';
 
 export default function DetailDrawer({
   opportunity,
@@ -288,9 +288,9 @@ export default function DetailDrawer({
 
           <a
             className="btn btn-primary"
-            href={opportunity.applyUrl}
+            href={safeExternalUrl(opportunity.applyUrl)}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
           >
             Apply Now ↗
           </a>
