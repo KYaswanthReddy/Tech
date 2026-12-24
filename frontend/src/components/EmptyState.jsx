@@ -2,6 +2,7 @@ export default function EmptyState({
   title = 'No matching opportunities found',
   description = 'Try loosening one of your filters or share a new job or internship with the community.',
   onReset,
+  resetLabel = 'Reset Filters',
   onCreate,
 }) {
   return (
@@ -11,7 +12,7 @@ export default function EmptyState({
       <div style={{ display: 'flex', justifyContent: 'center', gap: '0.6rem', flexWrap: 'wrap' }}>
         {onReset && (
           <button type="button" className="btn" onClick={onReset}>
-            Reset Filters
+            {resetLabel}
           </button>
         )}
         {onCreate && (

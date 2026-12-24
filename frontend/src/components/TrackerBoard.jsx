@@ -22,6 +22,7 @@ export default function TrackerBoard({
           title="Your application tracker is empty"
           description="Bookmark any job or internship from the Explore feed to organize applications across Saved, Applied, Interview, Offer, and Rejected stages."
           onReset={onExplore}
+          resetLabel="Explore Opportunities"
         />
       </section>
     );
