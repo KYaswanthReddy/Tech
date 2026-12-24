@@ -1,73 +1,57 @@
-# TechLog
+# NextRole — Jobs & Internships Sharing Hub
 
-A clean personal homepage for publishing and browsing tech updates, built with the **MERN stack** (MongoDB, Express, React, Node.js).
+A full-stack **Jobs & Internships info sharing platform** designed with clean editorial UI/UX and separated **`frontend/`**, **`backend/`**, and **`database/`** folders.
 
-## Features
+## Key Features
 
-- **Publish, edit, and delete tech updates** with title, summary, full content, category, tags, author, reference URL, and featured highlight.
-- **Browse & filter fast** by category, keyword search, and sort order (`Latest` / `Most Liked`).
-- **Full reader modal** with clean paragraph formatting, upvotes, edit shortcut, and delete confirmation.
-- **Live stats strip** showing total updates, categories covered, and upvotes.
-- **Dual-mode persistence**: uses **MongoDB + Mongoose** whenever `MONGO_URI` is connected, and seamlessly falls back to a local JSON store (`server/data/posts.json`) when running offline without MongoDB installed.
+- **Curated Feed & Spotlight Search**: Search by role, company, skill, city, or batch year (`/` shortcut), plus quick filter chips.
+- **Filter Studio**: Filter by role type (`Internship`, `Full-Time`, `Contract`, `Fellowship`), work mode (`Remote`, `Hybrid`, `Onsite`), domain, batch, verified status, and closing-soon deadlines.
+- **Grid & Compact List Views**: Switch layouts instantly with deterministic company monograms, deadline urgency badges, compensation tags, and upvotes.
+- **Light & Dark Editorial Themes**: Persisted theme toggle (`useTheme`) tuned for high readability.
+- **Slide-Over Detail Drawer**: Read full responsibilities, requirements, perks, referral notes, copy apply links, upvote, edit/delete, and update your application stage.
+- **Kanban Application Tracker**: Organize saved roles across `Saved`, `Applied`, `Interview`, `Offer`, and `Rejected` stages with private notes.
+- **Dual-Mode Database**: Uses **MongoDB + Mongoose** whenever `MONGO_URI` is connected, and seamlessly falls back to a local JSON store (`database/data/store.json`) offline.
 
-## Project Structure
+## Folder Structure
 
 ```text
 .
-├── client/                  # React + Vite frontend
-│   └── src/
-│       ├── api.js
-│       ├── components/      # Navbar, Hero, StatsStrip, FilterBar, PostCard, modals, Footer
-│       └── App.jsx
-├── server/                  # Express + Mongoose backend
-│   ├── config/db.js
-│   ├── data/                # Seed data & dual-mode store
-│   ├── models/Post.js
-│   ├── routes/posts.js
-│   └── index.js
-└── package.json
+├── frontend/          # React + Vite UI/UX workspace
+├── backend/           # Express REST API, validators, middleware & tests
+├── database/          # Mongoose models, dual-mode adapters, seeds & utils
+├── docs/              # Architecture, code review findings & approval checklist
+├── .github/           # CODEOWNERS & pull request template
+├── client/            # Legacy TechLog frontend (preserved)
+└── server/            # Legacy TechLog backend (preserved)
 ```
 
 ## Quick Start
 
-1. Install dependencies:
-   ```bash
-   npm run install:all
-   ```
-2. (Optional) Configure MongoDB:
-   ```bash
-   cp server/.env.example server/.env
-   # set MONGO_URI to your local MongoDB or MongoDB Atlas connection string
-   ```
-3. Run the backend and frontend in separate terminals:
-   ```bash
-   npm run dev:server
-   npm run dev:client
-   ```
-4. Open `http://localhost:5173`.
-
-### Production Build
-
 ```bash
+# 1. Install all three packages
+npm run install:all
+
+# 2. (Optional) Configure MongoDB in backend/.env from backend/.env.example
+#    Without MONGO_URI, the database package uses a persistent local JSON store.
+
+# 3. Run backend tests & build frontend
+npm test
 npm run build
-npm start
+
+# 4. Run locally
+npm run dev:backend    # http://localhost:5001
+npm run dev:frontend   # http://localhost:5174
+
+# Or single-port production mode
+npm start              # http://localhost:5001 (serves frontend/dist)
 ```
 
-The Express server automatically serves `client/dist` alongside `/api/*` endpoints.
+## Documentation
 
-## REST API
-
-| Method | Endpoint | Description |
-| --- | --- | --- |
-| `GET` | `/api/health` | Server & storage status (`mongodb` or `local`) |
-| `GET` | `/api/posts` | List updates (`?category=&search=&sort=latest\|popular`) |
-| `GET` | `/api/posts/:id` | Get a single update |
-| `POST` | `/api/posts` | Create a new update |
-| `PUT` | `/api/posts/:id` | Edit an existing update |
-| `PATCH` | `/api/posts/:id/like` | Upvote an update |
-| `DELETE` | `/api/posts/:id` | Delete an update |
-| `GET` | `/api/posts/meta/stats` | Feed stats summary |
-| `GET` | `/api/posts/meta/categories` | Supported categories |
+- [Architecture Overview](docs/ARCHITECTURE.md)
+- [Code Review Report](docs/CODE_REVIEW.md)
+- [Approval Checklist](docs/APPROVAL_CHECKLIST.md)
+- [Database Layer](database/README.md) · [Backend API](backend/README.md) · [Frontend UI/UX](frontend/README.md)
 
 ## License
 

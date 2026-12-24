@@ -1,14 +1,19 @@
 {
-  "name": "techlog-mern",
-  "version": "1.0.0",
+  "name": "nextrole-jobs-internships",
+  "version": "2.0.0",
   "private": true,
-  "description": "Personal tech updates homepage built with the MERN stack",
+  "description": "NextRole — Jobs & Internships info sharing platform with separated frontend, backend, and database folders",
   "scripts": {
-    "install:all": "npm --prefix server install && npm --prefix client install",
-    "dev:server": "npm --prefix server run dev",
-    "dev:client": "npm --prefix client run dev",
-    "build": "npm --prefix client run build",
-    "start": "npm --prefix server start"
+    "install:all": "npm --prefix database install && npm --prefix backend install && npm --prefix frontend install",
+    "seed": "npm --prefix database run seed",
+    "seed:reset": "npm --prefix database run seed:reset",
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "build": "npm --prefix frontend run build",
+    "test": "npm --prefix backend test",
+    "start": "npm --prefix backend start",
+    "techlog:server": "npm --prefix server run dev",
+    "techlog:client": "npm --prefix client run dev"
   },
   "author": "K Yaswanth Reddy",
   "license": "MIT"

@@ -1,0 +1,8 @@
+# Default repository owner for review & approval requests
+* @KYaswanthReddy
+
+# Layer ownership
+/database/ @KYaswanthReddy
+/backend/  @KYaswanthReddy
+/frontend/ @KYaswanthReddy
+/docs/     @KYaswanthReddy
