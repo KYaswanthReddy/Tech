@@ -1,0 +1,16 @@
+{
+  "name": "nextrole-database",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Database schemas, dual-mode storage adapters, and seed utilities for NextRole",
+  "main": "index.js",
+  "scripts": {
+    "seed": "node seeds/runSeed.js",
+    "seed:reset": "node seeds/runSeed.js --reset"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "mongoose": "^8.9.5"
+  }
+}
