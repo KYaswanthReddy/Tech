@@ -115,7 +115,7 @@ export default function OpportunityModal({ initialData = null, onClose, onSubmit
           </button>
         </div>
 
-        <form className="modal-form" onSubmit={handleSubmit}>
+        <form className="modal-form" onSubmit={handleSubmit} noValidate>
           {error && <div className="form-error">{error}</div>}
 
           <div className="form-grid-2">

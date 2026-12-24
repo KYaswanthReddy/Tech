@@ -60,6 +60,17 @@ export default function App() {
   }, []);
 
   useEffect(() => {
+    const overlayOpen = Boolean(selectedOpportunity) || modalOpen || mobileFiltersOpen;
+    const prevOverflow = document.body.style.overflow;
+    if (overlayOpen) {
+      document.body.style.overflow = 'hidden';
+    }
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [selectedOpportunity, modalOpen, mobileFiltersOpen]);
+
+  useEffect(() => {
     const onKeyDown = (event) => {
       const targetTag = event.target?.tagName?.toLowerCase();
       const isTyping = targetTag === 'input' || targetTag === 'textarea' || targetTag === 'select';
@@ -240,7 +251,7 @@ export default function App() {
                 <SkeletonGrid count={6} />
               ) : opportunities.length === 0 ? (
                 <EmptyState onReset={resetFilters} onCreate={handleOpenNew} />
-              ) : viewMode === 'grid' ? (
+              ) : feedItems.length === 0 ? null : viewMode === 'grid' ? (
                 <div className="card-grid">
                   {feedItems.map((item) => (
                     <OpportunityCard

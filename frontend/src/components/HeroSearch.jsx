@@ -78,6 +78,7 @@ export default function HeroSearch({
             filters.batch !== 'All' ||
             filters.closingSoon ||
             filters.verifiedOnly ||
+            !filters.hideExpired ||
             filters.search) && (
             <button type="button" className="btn btn-ghost btn-sm" onClick={onResetFilters}>
               Reset all
