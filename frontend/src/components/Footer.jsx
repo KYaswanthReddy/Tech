@@ -6,7 +6,10 @@ export default function Footer() {
           © {new Date().getFullYear()} <strong>NextRole</strong> · Curated Jobs &amp; Internships Hub
         </span>
         <div className="footer-links">
-          <span>Shortcuts: <span className="kbd">/</span> Search · <span className="kbd">n</span> Share</span>
+          <span>
+            Shortcuts: <span className="kbd">/</span> Search · <span className="kbd">n</span> Share ·{' '}
+            <span className="kbd">Esc</span> Close
+          </span>
           <a href="https://github.com/KYaswanthReddy/Tech" target="_blank" rel="noreferrer">
             GitHub ↗
           </a>
