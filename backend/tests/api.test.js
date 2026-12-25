@@ -6,6 +6,8 @@ import { after, before, describe, it } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import {
   ensureSeedData,
+  filterClosingSoon,
+  isClosingWithinDays,
   parseCompensationValue,
   seedOpportunities,
 } from '../../database/index.js';
@@ -70,6 +72,17 @@ describe('unit validators and database parsers', () => {
     const errors = validateOpportunityInput({ title: 'SDE Intern' });
     assert.ok(errors.length >= 3);
   });
+
+  it('detects and filters closing-soon opportunities', () => {
+    const soon = new Date(Date.now() + 2 * 24 * 60 * 60 * 1000).toISOString();
+    const later = new Date(Date.now() + 15 * 24 * 60 * 60 * 1000).toISOString();
+    assert.equal(isClosingWithinDays(soon, 7), true);
+    assert.equal(isClosingWithinDays(later, 7), false);
+    assert.equal(
+      filterClosingSoon([{ deadline: soon }, { deadline: later }, { deadline: null }], 7).length,
+      1
+    );
+  });
 });
 
 describe('NextRole REST API integration', () => {
@@ -79,6 +92,8 @@ describe('NextRole REST API integration', () => {
     const { status, body } = await jsonFetch('/api/health');
     assert.equal(status, 200);
     assert.equal(body.status, 'ok');
+    assert.equal(body.version, '2.0.0');
+    assert.ok(body.timestamp);
     assert.equal(body.database.engine, 'json');
   });
 
