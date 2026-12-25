@@ -46,6 +46,12 @@ npm run dev:frontend   # http://localhost:5174
 npm start              # http://localhost:5001 (serves frontend/dist)
 ```
 
+## Keyboard Shortcuts
+
+- `/` — Focus the spotlight search bar
+- `n` — Open the Share Opportunity modal
+- `Esc` — Close open drawers, modals, or mobile filters
+
 ## Documentation
 
 - [Architecture Overview](docs/ARCHITECTURE.md)
