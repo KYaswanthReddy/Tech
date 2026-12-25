@@ -55,6 +55,10 @@ export function isClosingWithinDays(deadline, days = 7) {
   return diffMs >= 0 && diffMs <= days * 24 * 60 * 60 * 1000;
 }
 
+export function filterClosingSoon(opportunities = [], days = 7) {
+  return opportunities.filter((item) => isClosingWithinDays(item.deadline, days));
+}
+
 export function escapeRegex(value = '') {
   return String(value).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }

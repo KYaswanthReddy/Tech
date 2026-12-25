@@ -24,6 +24,7 @@ export { default as ApplicationTrackModel } from './models/ApplicationTrack.js';
 export {
   isExpired,
   isClosingWithinDays,
+  filterClosingSoon,
   parseCompensationValue,
   computeStats,
 } from './adapters/utils.js';
